@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic English I (CST FOS1 08 0923) - Interactive Assessment</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans Ethiopic for crisp Amharic rendering -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif;
+            background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+            min-height: 100vh;
+        }
+        .amharic-text {
+            font-family: 'Noto Sans Ethiopic', 'Inter', sans-serif;
+            line-height: 1.75;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+        .option-btn {
+            transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-btn:not(:disabled):hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px -3px rgba(37, 99, 235, 0.15);
+        }
+        @keyframes pulse-speak {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+        }
+        .speaking-active {
+            animation: pulse-speak 1.2s infinite ease-in-out;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased flex flex-col justify-between">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center space-x-3">
+                <div class="bg-blue-600 p-2 rounded-xl shadow-inner">
+                    <i class="fa-solid fa-graduation-cap text-xl text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">Front & Office Service — Level I</h1>
+                    <p class="text-xs text-blue-300 font-medium">Module: Basic English I (CST FOS1 08 0923)</p>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-2 sm:space-x-3">
+                <!-- Narrator Voice Status & Toggle -->
+                <button id="narratorToggleBtn" onclick="toggleAutoNarrate()" title="Toggle Auto-Narration (British Female Voice)"
+                    class="flex items-center space-x-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm px-3 py-2 rounded-xl transition">
+                    <i id="narratorIcon" class="fa-solid fa-volume-high text-emerald-400"></i>
+                    <span class="hidden sm:inline font-medium">UK Narrator:</span>
+                    <span id="narratorStateText" class="font-bold text-emerald-400">ON</span>
+                </button>
+
+                <!-- Teacher Dashboard Button -->
+                <button onclick="openTeacherDashboard()"
+                    class="flex items-center space-x-1.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl shadow transition">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                    <span>Teacher Portal</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Custom Notification Banner / Toast (Replaces alert()) -->
+    <div id="toastBanner" class="fixed top-20 left-1/2 transform -translate-x-1/2 z-50 hidden max-w-md w-11/12">
+        <div id="toastContent" class="flex items-center justify-between p-4 rounded-2xl shadow-2xl border text-sm font-medium">
+            <div class="flex items-center space-x-3">
+                <i id="toastIcon" class="fa-solid fa-circle-exclamation text-lg"></i>
+                <span id="toastMessage">Message here</span>
+            </div>
+            <button onclick="hideToast()" class="ml-4 opacity-75 hover:opacity-100">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+        <!-- ==================== VIEW 1: WELCOME & IDENTIFICATION ==================== -->
+        <section id="startScreen" class="glass-card rounded-3xl shadow-xl p-6 sm:p-10 border border-slate-200/80 transition-all">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <span class="inline-block bg-blue-100 text-blue-800 text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-3">
+                    Comprehensive 30-Item Assessment
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">
+                    Key Expressions in Hospitality & Office Service
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                    Read each short dialogue carefully and choose the most appropriate expression (<span class="font-semibold text-slate-800">A, B, C, or D</span>) based on register (formal vs. informal) and context.
+                </p>
+            </div>
+
+            <!-- Feature Highlights -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+                <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 flex items-start space-x-3">
+                    <div class="bg-emerald-100 text-emerald-700 p-2.5 rounded-xl">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm text-slate-800">Instant Feedback</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Selections lock immediately with color highlights & rules.</p>
+                    </div>
+                </div>
+                <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 flex items-start space-x-3">
+                    <div class="bg-blue-100 text-blue-700 p-2.5 rounded-xl">
+                        <i class="fa-solid fa-language"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm text-slate-800">Bilingual Mastery</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Elaborated English & Amharic explanations per item.</p>
+                    </div>
+                </div>
+                <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 flex items-start space-x-3">
+                    <div class="bg-purple-100 text-purple-700 p-2.5 rounded-xl">
+                        <i class="fa-solid fa-headphones-simple"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm text-slate-800">British Narrator</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Clear UK female voice reads dialogues & explanations.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student Identification Form -->
+            <div class="bg-blue-50/70 border border-blue-200/80 rounded-2xl p-6 max-w-xl mx-auto">
+                <h3 class="text-base font-bold text-slate-800 mb-4 flex items-center">
+                    <i class="fa-solid fa-id-card text-blue-600 mr-2"></i>
+                    Candidate Identification (Required)
+                </h3>
+                <div class="space-y-4">
+                    <div>
+                        <label for="studentName" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                            Full Name <span class="text-rose-500">*</span>
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                <i class="fa-solid fa-user"></i>
+                            </span>
+                            <input type="text" id="studentName" placeholder="e.g., Abebe Kebede"
+                                class="w-full pl-10 pr-4 py-3 bg-white border border-slate-300 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="studentId" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                            Student ID Number <span class="text-rose-500">*</span>
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                <i class="fa-solid fa-hashtag"></i>
+                            </span>
+                            <input type="text" id="studentId" placeholder="e.g., FOS/0142/26"
+                                class="w-full pl-10 pr-4 py-3 bg-white border border-slate-300 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="startQuiz()"
+                    class="mt-6 w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition flex items-center justify-center space-x-2 text-base">
+                    <span>Start Assessment</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 2: ACTIVE QUIZ INTERFACE ==================== -->
+        <section id="quizScreen" class="hidden space-y-5">
+
+            <!-- Candidate & Progress Header Bar -->
+            <div class="glass-card rounded-2xl p-4 sm:p-5 shadow-md border border-slate-200/80">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center space-x-2.5">
+                        <span class="bg-slate-800 text-white text-xs font-bold px-3 py-1 rounded-lg" id="badgeStudentInfo">
+                            Student
+                        </span>
+                        <span class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-lg" id="unitBadge">
+                            UNIT ONE
+                        </span>
+                    </div>
+                    <div class="flex items-center space-x-3 text-xs sm:text-sm font-bold">
+                        <span class="text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
+                            <i class="fa-solid fa-check mr-1"></i>Score: <span id="liveScore">0</span>/30
+                        </span>
+                        <span class="text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg">
+                            Question <span id="currentQNum">1</span> of 30
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Visual Progress Bar -->
+                <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                    <div id="progressBar" class="bg-gradient-to-r from-blue-600 to-indigo-600 h-2.5 rounded-full transition-all duration-300" style="width: 3.33%"></div>
+                </div>
+
+                <!-- Quick Jump Question Navigator Pills (Collapsible/Scrollable) -->
+                <div class="mt-3 pt-3 border-t border-slate-100">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Question Map (Click to Jump)</span>
+                        <span class="text-[11px] text-slate-500" id="answeredCountLabel">0 of 30 Answered</span>
+                    </div>
+                    <div id="questionPills" class="flex flex-wrap gap-1.5">
+                        <!-- Generated dynamically via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-200/80">
+                <!-- Question Header & Narrator Button -->
+                <div class="flex items-start justify-between gap-4 mb-5">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-blue-600 block mb-1" id="unitSubtitle">
+                            Formal & Informal Greetings and Responses
+                        </span>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900">
+                            Item #<span id="qNumberHeading">1</span> — Complete the Dialogue
+                        </h3>
+                    </div>
+
+                    <button id="speakQuestionBtn" onclick="narrateCurrentQuestion()"
+                        class="flex-shrink-0 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl flex items-center space-x-2 transition shadow-sm"
+                        title="Listen to British Female Narrator">
+                        <i id="speakQIcon" class="fa-solid fa-volume-high text-blue-600"></i>
+                        <span>Read Dialogue</span>
+                    </button>
+                </div>
+
+                <!-- Dialogue Box -->
+                <div class="bg-slate-900 text-slate-100 rounded-2xl p-5 sm:p-6 mb-6 shadow-inner border border-slate-800 space-y-3" id="dialogueContainer">
+                    <!-- Rendered dynamically -->
+                </div>
+
+                <!-- Irreversible Lock Notice -->
+                <div class="flex items-center justify-between mb-3">
+                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                        Select the most appropriate option:
+                    </p>
+                    <span id="lockStatusBadge" class="text-xs font-semibold text-amber-600 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">
+                        <i class="fa-solid fa-lock-open mr-1"></i>Choice is final once clicked
+                    </span>
+                </div>
+
+                <!-- Clickable Options Grid -->
+                <div id="optionsContainer" class="grid grid-cols-1 gap-3">
+                    <!-- Options A, B, C, D generated dynamically -->
+                </div>
+
+                <!-- Instant Feedback & Bilingual Explanation Drawer -->
+                <div id="feedbackBox" class="hidden mt-6 rounded-2xl border-2 p-5 sm:p-6 transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200/80">
+                        <div class="flex items-center space-x-2.5" id="feedbackHeader">
+                            <!-- Correct / Incorrect Badge -->
+                        </div>
+                        <button onclick="narrateExplanation()"
+                            class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs font-bold px-3 py-1.5 rounded-xl shadow-sm flex items-center space-x-1.5 transition">
+                            <i class="fa-solid fa-headphones text-indigo-600"></i>
+                            <span>Narrate Explanation (UK)</span>
+                        </button>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- English Explanation -->
+                        <div class="bg-white/90 rounded-xl p-4 border border-slate-200/80">
+                            <div class="flex items-center space-x-2 mb-1.5">
+                                <span class="bg-blue-600 text-white text-[10px] font-extrabold uppercase px-2 py-0.5 rounded">English</span>
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">Contextual & Register Explanation</h4>
+                            </div>
+                            <p id="explanationEn" class="text-sm text-slate-700 leading-relaxed"></p>
+                        </div>
+
+                        <!-- Amharic Explanation -->
+                        <div class="bg-white/90 rounded-xl p-4 border border-slate-200/80">
+                            <div class="flex items-center space-x-2 mb-1.5">
+                                <span class="bg-emerald-600 text-white text-[10px] font-extrabold uppercase px-2 py-0.5 rounded">አማርኛ</span>
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">ዝርዝር ማብራሪያ (Amharic Elaboration)</h4>
+                            </div>
+                            <p id="explanationAm" class="amharic-text text-sm sm:text-base text-slate-800 font-medium"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Footer Controls (Back, Skip/Jump Next, Submit) -->
+            <div class="glass-card rounded-2xl p-4 shadow-md border border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+                <button id="prevBtn" onclick="prevQuestion()"
+                    class="flex items-center space-x-2 px-5 py-3 rounded-xl font-bold text-sm bg-slate-200 hover:bg-slate-300 text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Back</span>
+                </button>
+
+                <div class="flex items-center space-x-3 ml-auto">
+                    <button id="nextBtn" onclick="nextQuestion()"
+                        class="flex items-center space-x-2 px-5 py-3 rounded-xl font-bold text-sm bg-blue-600 hover:bg-blue-700 text-white shadow transition">
+                        <span id="nextBtnLabel">Next / Skip</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                    <button id="submitQuizBtn" onclick="confirmAndSubmitQuiz()"
+                        class="flex items-center space-x-2 px-6 py-3 rounded-xl font-bold text-sm bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-lg transition">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Submit Assessment</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 3: SUBMISSION & SCORE SUMMARY ==================== -->
+        <section id="resultScreen" class="hidden space-y-6">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-200/80 text-center">
+                <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center text-3xl shadow-lg mb-4">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Assessment Completed!</h2>
+                <p class="text-slate-500 text-sm mt-1">Official Auto-Graded Report — Basic English I (CST FOS1 08 0923)</p>
+
+                <!-- Student Details Pill -->
+                <div class="mt-4 inline-flex flex-wrap justify-center gap-3 bg-slate-100 px-5 py-2.5 rounded-2xl border border-slate-200 text-sm">
+                    <span><strong class="text-slate-700">Name:</strong> <span id="resName" class="text-blue-700 font-bold"></span></span>
+                    <span class="text-slate-300">|</span>
+                    <span><strong class="text-slate-700">ID:</strong> <span id="resId" class="text-blue-700 font-bold"></span></span>
+                    <span class="text-slate-300">|</span>
+                    <span><strong class="text-slate-700">Date:</strong> <span id="resDate" class="text-slate-600"></span></span>
+                </div>
+
+                <!-- Score Metrics Cards -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 my-8">
+                    <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4">
+                        <span class="text-xs font-bold uppercase text-blue-600">Final Score</span>
+                        <p class="text-2xl sm:text-3xl font-extrabold text-blue-900 mt-1" id="resRawScore">0 / 30</p>
+                    </div>
+                    <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4">
+                        <span class="text-xs font-bold uppercase text-indigo-600">Percentage</span>
+                        <p class="text-2xl sm:text-3xl font-extrabold text-indigo-900 mt-1" id="resPercent">0%</p>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
+                        <span class="text-xs font-bold uppercase text-emerald-600">Correct</span>
+                        <p class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-1" id="resCorrect">0</p>
+                    </div>
+                    <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4">
+                        <span class="text-xs font-bold uppercase text-rose-600">Incorrect / Missed</span>
+                        <p class="text-2xl sm:text-3xl font-extrabold text-rose-700 mt-1" id="resWrong">0</p>
+                    </div>
+                </div>
+
+                <!-- Unit-by-Unit Breakdown -->
+                <div class="text-left bg-slate-50 rounded-2xl p-5 border border-slate-200 mb-8">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-700 mb-3">Unit Performance Breakdown</h3>
+                    <div id="unitBreakdownContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- Filled via JS -->
+                    </div>
+                </div>
+
+                <!-- Email to Teacher Action Area -->
+                <div class="bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-2xl p-6 text-left shadow-lg">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="bg-emerald-500/20 text-emerald-300 text-xs font-bold px-2.5 py-1 rounded-md border border-emerald-500/30">
+                                Official Score Dispatch
+                            </span>
+                            <h3 class="text-lg font-bold mt-2">Send Score Report to Instructor</h3>
+                            <p class="text-xs text-slate-300 mt-1">
+                                Recipient: <span class="font-mono text-amber-300 font-semibold">mesayferedegn2@gmail.com</span>
+                            </p>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-2.5">
+                            <button onclick="sendScoreViaEmail()"
+                                class="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold text-sm px-5 py-3.5 rounded-xl shadow-lg flex items-center justify-center space-x-2 transition">
+                                <i class="fa-solid fa-envelope-circle-check text-lg"></i>
+                                <span>Email Score Now</span>
+                            </button>
+                            <button onclick="copyReportToClipboard()"
+                                class="bg-slate-700 hover:bg-slate-600 text-white font-semibold text-sm px-4 py-3.5 rounded-xl flex items-center justify-center space-x-2 transition">
+                                <i class="fa-solid fa-copy"></i>
+                                <span>Copy Report</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Action Buttons -->
+                <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+                    <button onclick="reviewAnswers()"
+                        class="bg-blue-100 hover:bg-blue-200 text-blue-800 font-bold text-sm px-6 py-3 rounded-xl transition flex items-center space-x-2">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Review All Questions & Explanations</span>
+                    </button>
+                    <button onclick="openTeacherDashboard()"
+                        class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm px-6 py-3 rounded-xl transition flex items-center space-x-2">
+                        <i class="fa-solid fa-table-list"></i>
+                        <span>View Teacher Dashboard</span>
+                    </button>
+                    <button onclick="resetForNewStudent()"
+                        class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm px-6 py-3 rounded-xl transition flex items-center space-x-2">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>New Candidate</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 4: TEACHER NOTIFICATION / RESULTS DASHBOARD ==================== -->
+        <section id="teacherDashboardScreen" class="hidden space-y-6">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-200/80">
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-200">
+                    <div>
+                        <span class="bg-indigo-100 text-indigo-800 text-xs font-bold uppercase px-3 py-1 rounded-full">
+                            Instructor Results Portal
+                        </span>
+                        <h2 class="text-2xl font-extrabold text-slate-900 mt-2">Student Assessment Records</h2>
+                        <p class="text-xs sm:text-sm text-slate-500">
+                            Central log of submitted scores for <span class="font-semibold">mesayferedegn2@gmail.com</span>
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-2.5">
+                        <button onclick="exportTeacherCSV()"
+                            class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow flex items-center space-x-1.5 transition">
+                            <i class="fa-solid fa-file-csv"></i>
+                            <span>Export CSV</span>
+                        </button>
+                        <button onclick="closeTeacherDashboard()"
+                            class="bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow flex items-center space-x-1.5 transition">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Back</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Summary Stats -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                        <span class="text-xs font-bold uppercase text-slate-500">Total Examinees</span>
+                        <p class="text-2xl font-extrabold text-slate-900 mt-1" id="dashTotalStudents">0</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                        <span class="text-xs font-bold uppercase text-slate-500">Class Average</span>
+                        <p class="text-2xl font-extrabold text-blue-600 mt-1" id="dashAvgScore">0%</p>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                        <span class="text-xs font-bold uppercase text-slate-500">Highest Score</span>
+                        <p class="text-2xl font-extrabold text-emerald-600 mt-1" id="dashTopScore">0 / 30</p>
+                    </div>
+                </div>
+
+                <!-- Records Table -->
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+                                <th class="py-3.5 px-4">#</th>
+                                <th class="py-3.5 px-4">Full Name</th>
+                                <th class="py-3.5 px-4">ID Number</th>
+                                <th class="py-3.5 px-4">Score</th>
+                                <th class="py-3.5 px-4">Percentage</th>
+                                <th class="py-3.5 px-4">Status</th>
+                                <th class="py-3.5 px-4">Timestamp</th>
+                                <th class="py-3.5 px-4 text-right">Dispatch</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacherTableBody" class="divide-y divide-slate-200 bg-white text-sm">
+                            <!-- Rows populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-4 flex justify-between items-center text-xs text-slate-400">
+                    <span>Records are persisted locally in this browser session & ready for email dispatch.</span>
+                    <button onclick="clearTeacherRecords()" class="text-rose-500 hover:text-rose-700 font-semibold">
+                        Clear Log
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Confirmation Modal for Incomplete Submission -->
+    <div id="submitModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+            <div class="flex items-center space-x-3 text-amber-600 mb-3">
+                <div class="bg-amber-100 p-2.5 rounded-xl">
+                    <i class="fa-solid fa-triangle-exclamation text-xl"></i>
+                </div>
+                <h3 class="text-lg font-extrabold text-slate-900">Unanswered Questions</h3>
+            </div>
+            <p id="submitModalText" class="text-sm text-slate-600 leading-relaxed mb-6">
+                You still have unanswered questions. Are you sure you want to submit your assessment now?
+            </p>
+            <div class="flex justify-end space-x-3">
+                <button onclick="closeSubmitModal()"
+                    class="px-4 py-2.5 rounded-xl font-bold text-sm bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                    Continue Quiz
+                </button>
+                <button onclick="finalizeSubmission()"
+                    class="px-5 py-2.5 rounded-xl font-bold text-sm bg-emerald-600 hover:bg-emerald-700 text-white shadow transition">
+                    Yes, Submit Now
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 text-xs py-4 px-6 text-center border-t border-slate-800">
+        <p>Front and Office Service — Level I | Module: Basic English I (CST FOS1 08 0923) • Bilingual Interactive Assessment</p>
+    </footer>
+
+    <!-- ==================== APPLICATION LOGIC & 30-QUESTION DATABASE ==================== -->
+    <script>
+        /**
+         * Complete 30-Item Question Bank mapped directly from Basic_English_I_30_Proportional_QUIZ 4.docx
+         * Includes:
+         * - Unit & Subtitle
+         * - Speaker lines
+         * - 4 Options (A, B, C, D)
+         * - Exact Answer Key Index (0=A, 1=B, 2=C, 3=D)
+         * - Elaborated English Explanation
+         * - Elaborated Amharic Explanation
+         */
+        const quizData = [
+            // ================= UNIT ONE: GREETING PEOPLE =================
+            {
+                id: 1,
+                unit: "UNIT ONE: GREETING PEOPLE",
+                subtitle: "Formal & Informal Greetings and Responses",
+                dialogue: [
+                    { speaker: "Front Desk Agent", text: "________________________ Welcome to Bole Ambassador Hotel. How may I help you?" },
+                    { speaker: "Guest", text: "Good morning. I would like to check in." }
+                ],
+                options: [
+                    "Good afternoon, sir.",
+                    "Good morning, sir.",
+                    "Good evening, sir.",
+                    "Welcome back, sir."
+                ],
+                correct: 1, // B
+                explanationEn: "The correct answer is B ('Good morning, sir.'). In formal hospitality service, the front desk agent's time-of-day greeting must match the context of the guest's reply ('Good morning'). Using 'sir' maintains the polite, formal register expected at a hotel reception desk.",
+                explanationAm: "ትክክለኛው መልስ B ('Good morning, sir.') ነው። በሆቴል እንግዳ መቀበያ (Front Desk) አገልግሎት፣ የሰዓቱ ሰላምታ ከእንግዳው ምላሽ ('Good morning') ጋር መጣጣም አለበት። በተጨማሪም 'sir' የሚለው ቃል ለእንግዳው የሚሰጠውን መደበኛ እና ትህትና የተሞላበት አክብሮት ያሳያል።"
+            },
+            {
+                id: 2,
+                unit: "UNIT ONE: GREETING PEOPLE",
+                subtitle: "Formal & Informal Greetings and Responses",
+                dialogue: [
+                    { speaker: "Hostess", text: "Good afternoon, madam. Welcome to our lounge." },
+                    { speaker: "Guest", text: "________________________ Do you have a table near the window?" }
+                ],
+                options: [
+                    "Good afternoon.",
+                    "Good afternoon, madam.",
+                    "Good evening, sir.",
+                    "Good morning."
+                ],
+                correct: 0, // A
+                explanationEn: "The correct answer is A ('Good afternoon.'). The hostess addresses the female guest formally as 'madam.' The guest politely mirrors the time-of-day greeting ('Good afternoon.') without calling the hostess 'madam' back, which would be unnatural in this context.",
+                explanationAm: "ትክክለኛው መልስ A ('Good afternoon.') ነው። አስተናጋጇ እንግዳዋን 'madam' ብላ በትህትና ስትቀበላት፣ እንግዳዋም የሰዓቱን ሰላምታ 'Good afternoon.' በማለት ትመልሳለች። እንግዳዋ መልሳ አስተናጋጇን 'madam' ማለቷ ተገቢ ስላልሆነ B ትክክል አይደለም።"
+            },
+            {
+                id: 3,
+                unit: "UNIT ONE: GREETING PEOPLE",
+                subtitle: "Formal & Informal Greetings and Responses",
+                dialogue: [
+                    { speaker: "Director", text: "Mr. Solomon, allow me to introduce our guest speaker, Dr. Lema." },
+                    { speaker: "Mr. Solomon", text: "How do you do, Dr. Lema?" },
+                    { speaker: "Dr. Lema", text: "________________________" }
+                ],
+                options: [
+                    "I am doing very well, thank you.",
+                    "Thank you for the invitation.",
+                    "How do you do, Mr. Solomon?",
+                    "Pleased to welcome you today."
+                ],
+                correct: 2, // C
+                explanationEn: "The correct answer is C ('How do you do, Mr. Solomon?'). In very formal English introductions, 'How do you do?' is not a health inquiry—it is a ceremonial greeting whose standard formal response is repeating 'How do you do?' back to the speaker.",
+                explanationAm: "ትክክለኛው መልስ C ('How do you do, Mr. Solomon?') ነው። በከፍተኛ መደበኛ (Formal) ትውውቅ ወቅት 'How do you do?' የሚለው ሐረግ ስለ ጤንነት መጠየቂያ ሳይሆን የመጀመሪያ ትውውቅ ሰላምታ ነው። ስለዚህ መደበኛው ምላሽ መልሶ 'How do you do?' ማለት ነው።"
+            },
+            {
+                id: 4,
+                unit: "UNIT ONE: GREETING PEOPLE",
+                subtitle: "Formal & Informal Greetings and Responses",
+                dialogue: [
+                    { speaker: "Principal", text: "Dr. Aster! What a pleasant surprise seeing you at this workshop." },
+                    { speaker: "Dr. Aster", text: "________________________ How are things at your institute?" }
+                ],
+                options: [
+                    "I just arrived this morning.",
+                    "Welcome to the training session.",
+                    "Thank you for organizing this.",
+                    "It is always a pleasure to see you."
+                ],
+                correct: 3, // D
+                explanationEn: "The correct answer is D ('It is always a pleasure to see you.'). When an acquaintance expresses warm surprise upon meeting unexpectedly ('What a pleasant surprise seeing you'), the polite, semi-formal reciprocal expression is 'It is always a pleasure to see you.'",
+                explanationAm: "ትክክለኛው መልስ D ('It is always a pleasure to see you.') ነው። የሚተዋወቁ ባለሙያዎች ባልተጠበቀ ሁኔታ ሲገናኙና አንደኛው 'What a pleasant surprise seeing you' ሲል፣ ተገቢው አክብሮታዊ ምላሽ 'እርስዎን ማየት ሁልጊዜም ያስደስታል' የሚለው ነው።"
+            },
+            {
+                id: 5,
+                unit: "UNIT ONE: GREETING PEOPLE",
+                subtitle: "Formal & Informal Greetings and Responses",
+                dialogue: [
+                    { speaker: "Manager", text: "Good morning, Ms. Tigist. How are you feeling today?" },
+                    { speaker: "Ms. Tigist", text: "________________________ I have a slight fever and sore throat." }
+                ],
+                options: [
+                    "I am not very well.",
+                    "Everything is going smoothly.",
+                    "I am very well, thank you.",
+                    "Quite well, thanks for asking."
+                ],
+                correct: 0, // A
+                explanationEn: "The correct answer is A ('I am not very well.'). The second sentence states 'I have a slight fever and sore throat,' which clearly indicates illness. Therefore, the preceding response must politely report feeling unwell rather than claiming to be fine.",
+                explanationAm: "ትክክለኛው መልስ A ('I am not very well.') ነው። ወይዘሪት ትዕግስት በመቀጠል 'ትንሽ ትኩሳትና የጉሮሮ ህመም አለብኝ' ስላለች፣ የመጀመሪያው ዓረፍተ ነገር ጤናማ አለመሆኗን የሚገልጽ 'I am not very well.' መሆን አለበት።"
+            },
+            {
+                id: 6,
+                unit: "UNIT ONE: GREETING PEOPLE",
+                subtitle: "Formal & Informal Greetings and Responses",
+                dialogue: [
+                    { speaker: "Supervisor", text: "Morning, Dawit. How are things going at the reservation desk?" },
+                    { speaker: "Dawit", text: "________________________ Just the usual check-ins and calls." }
+                ],
+                options: [
+                    "A bit stressful this morning.",
+                    "As usual.",
+                    "Much busier than yesterday.",
+                    "Quite overwhelming today."
+                ],
+                correct: 1, // B
+                explanationEn: "The correct answer is B ('As usual.'). Dawit follows up with 'Just the usual check-ins and calls,' showing that the workload is normal and routine. 'As usual' directly matches this neutral, everyday workplace context.",
+                explanationAm: "ትክክለኛው መልስ B ('As usual.') ነው። ዳዊት ቀጥሎ 'የተለመዱት የእንግዳ መቀበልና የስልክ ጥሪዎች ናቸው' ስላለ፣ ስራው እንደተለመደው መሆኑን የሚገልጸው 'As usual.' የሚለው አገላለጽ ትክክለኛው ምላሽ ነው።"
+            },
+            {
+                id: 7,
+                unit: "UNIT ONE: GREETING PEOPLE",
+                subtitle: "Formal & Informal Greetings and Responses",
+                dialogue: [
+                    { speaker: "Hanna", text: "Hey, Selam! ________________________" },
+                    { speaker: "Selam", text: "Not much. Just reviewing my notes before class starts." }
+                ],
+                options: [
+                    "Hi, Selam! How are you keeping?",
+                    "Morning, Selam! How was your shift?",
+                    "Hey, Selam! What's up?",
+                    "Hello, Selam! Good to see you."
+                ],
+                correct: 2, // C
+                explanationEn: "The correct answer is C ('Hey, Selam! What's up?'). In casual, peer-to-peer English, 'Not much' is the classic idiomatic response specifically triggered by the informal greeting 'What's up?'",
+                explanationAm: "ትክክለኛው መልስ C ('Hey, Selam! What's up?') ነው። በጓደኛሞች መካከል በሚደረግ ኢ-መደበኛ (Informal) ሰላምታ፣ 'Not much.' የሚል ምላሽ የሚሰጠው 'What's up?' (ምን አዲስ ነገር አለ?) ተብሎ ሲጠየቅ ነው።"
+            },
+            {
+                id: 8,
+                unit: "UNIT ONE: GREETING PEOPLE",
+                subtitle: "Formal & Informal Greetings and Responses",
+                dialogue: [
+                    { speaker: "Mekdes", text: "Hi, Kidist! ________________________ We work in the same building!" },
+                    { speaker: "Kidist", text: "I know! I've been assigned to the evening shift all month." }
+                ],
+                options: [
+                    "How have you been keeping?",
+                    "When does your shift start?",
+                    "Where are you heading now?",
+                    "How come I never see you?"
+                ],
+                correct: 3, // D
+                explanationEn: "The correct answer is D ('How come I never see you?'). Mekdes notes they work in the same building, and Kidist explains why they haven't crossed paths ('I've been assigned to the evening shift all month'). 'How come...?' is an informal way of asking 'Why...?'",
+                explanationAm: "ትክክለኛው መልስ D ('How come I never see you?') ነው። መቅደስ አንድ ህንጻ ውስጥ እየሰሩ እንደማይተያዩ ስትገልጽ፣ ቅድስትም ሙሉ ወሩን የማታ ፈረቃ ስለተመደበች መሆኑን ትመልሳለች። 'How come...?' ማለት በኢ-መደበኛ አነጋገር 'ለምን...?' ማለት ነው።"
+            },
+
+            // ================= UNIT TWO: SAYING BYE TO SOMEONE =================
+            {
+                id: 9,
+                unit: "UNIT TWO: SAYING BYE TO SOMEONE",
+                subtitle: "Formal & Informal Farewells and Responses",
+                dialogue: [
+                    { speaker: "Auditor", text: "________________________ I have a 2:30 p.m. meeting with the finance director." },
+                    { speaker: "Officer", text: "Certainly. Thank you for reviewing the records." }
+                ],
+                options: [
+                    "I must go.",
+                    "I can stay a bit longer.",
+                    "Let us review one more file.",
+                    "I have plenty of time."
+                ],
+                correct: 0, // A
+                explanationEn: "The correct answer is A ('I must go.'). In a formal office setting, stating an obligation ('I must go.') followed by a clear professional reason ('I have a 2:30 p.m. meeting') is the standard, polite pre-closing signal before taking leave.",
+                explanationAm: "ትክክለኛው መልስ A ('I must go.') ነው። በመደበኛ የቢሮ ስራ ወቅት አንድ ባለሙያ ቀጠሮ ስላለበት መሄድ እንዳለበት ለመግለጽ 'I must go.' (መሄድ አለብኝ) በማለት ምክንያቱን ያስከትላል።"
+            },
+            {
+                id: 10,
+                unit: "UNIT TWO: SAYING BYE TO SOMEONE",
+                subtitle: "Formal & Informal Farewells and Responses",
+                dialogue: [
+                    { speaker: "Guest", text: "It is getting late and dark outside. ________________________" },
+                    { speaker: "Host", text: "Good night, Ms. Almaz. Please drive carefully." }
+                ],
+                options: [
+                    "I will stay for tea.",
+                    "I have got to go.",
+                    "Let us chat a bit more.",
+                    "The evening is still early."
+                ],
+                correct: 1, // B
+                explanationEn: "The correct answer is B ('I have got to go.'). The guest observes that it is getting late and dark, and the host responds with a farewell ('Good night, Ms. Almaz. Please drive carefully.'). 'I have got to go' naturally signals immediate departure.",
+                explanationAm: "ትክክለኛው መልስ B ('I have got to go.') ነው። እንግዳዋ እየመሸና እየጨለመ መሆኑን በመጥቀስ መሄድ እንዳለባት ስትገልጽ፣ አስተናጋጁም 'ደህና እደሪ ወይዘሮ አልማዝ' በማለት ይሸኛታል።"
+            },
+            {
+                id: 11,
+                unit: "UNIT TWO: SAYING BYE TO SOMEONE",
+                subtitle: "Formal & Informal Farewells and Responses",
+                dialogue: [
+                    { speaker: "Professor", text: "It was a pleasure discussing your research. I hope we meet again." },
+                    { speaker: "Student", text: "________________________ Safe travels back to your university." }
+                ],
+                options: [
+                    "Thank you for your patience.",
+                    "Please send my regards.",
+                    "I will look forward to it.",
+                    "The pleasure was all ours."
+                ],
+                correct: 2, // C
+                explanationEn: "The correct answer is C ('I will look forward to it.'). When someone expresses the wish to meet again ('I hope we meet again'), the courteous, polite response in academic and professional settings is 'I will look forward to it.'",
+                explanationAm: "ትክክለኛው መልስ C ('I will look forward to it.') ነው። ፕሮፌሰሩ 'እንደገና እንደምንገናኝ ተስፋ አደርጋለሁ' ሲሉ፣ ተማሪውም በአክብሮት 'ያንን ቀን በጉጉት እጠብቃለሁ' ('I will look forward to it.') ብሎ መመለስ ይገባዋል።"
+            },
+            {
+                id: 12,
+                unit: "UNIT TWO: SAYING BYE TO SOMEONE",
+                subtitle: "Formal & Informal Farewells and Responses",
+                dialogue: [
+                    { speaker: "Receptionist", text: "Here is your room key, Mr. Girma. Enjoy your weekend." },
+                    { speaker: "Mr. Girma", text: "________________________ See you on Monday morning." }
+                ],
+                options: [
+                    "Please send an extra towel.",
+                    "I will check the bill now.",
+                    "That is very helpful.",
+                    "Thank you, the same to you."
+                ],
+                correct: 3, // D
+                explanationEn: "The correct answer is D ('Thank you, the same to you.'). When someone offers a good-wish farewell such as 'Enjoy your weekend' or 'Have a nice day,' the standard polite response is to thank them and reciprocate the wish ('Thank you, the same to you.').",
+                explanationAm: "ትክክለኛው መልስ D ('Thank you, the same to you.') ነው። አንድ ሰው 'መልካም የእረፍት ቀን ይሁንልዎ' ('Enjoy your weekend') ሲለን፣ ትክክለኛው አክብሮታዊ ምላሽ 'አመሰግናለሁ፣ ለእርስዎም እንዲሁ' ('Thank you, the same to you.') ማለት ነው።"
+            },
+            {
+                id: 13,
+                unit: "UNIT TWO: SAYING BYE TO SOMEONE",
+                subtitle: "Formal & Informal Farewells and Responses",
+                dialogue: [
+                    { speaker: "Manager", text: "I heard you are transferring to our branch in Nairobi for two years." },
+                    { speaker: "Staff", text: "Yes, I leave tomorrow. ________________________" }
+                ],
+                options: [
+                    "Goodbye and wish you all the best.",
+                    "See you at tomorrow's briefing.",
+                    "Have a productive afternoon.",
+                    "Welcome back to the office."
+                ],
+                correct: 0, // A
+                explanationEn: "The correct answer is A ('Goodbye and wish you all the best.'). Because the staff member is relocating abroad for two years, short-term farewells like 'See you tomorrow' are inappropriate. A long-term farewell wishing success is required.",
+                explanationAm: "ትክክለኛው መልስ A ('Goodbye and wish you all the best.') ነው። ሰራተኛው ለሁለት ዓመት ወደ ናይሮቢ ስለሚዛወር፣ የረጅም ጊዜ ስንብት እና መልካም ምኞት ('Goodbye and wish you all the best.') መግለጽ ተገቢ ነው።"
+            },
+            {
+                id: 14,
+                unit: "UNIT TWO: SAYING BYE TO SOMEONE",
+                subtitle: "Formal & Informal Farewells and Responses",
+                dialogue: [
+                    { speaker: "Friend A", text: "I am moving to Bahir Dar next week for my hotel internship." },
+                    { speaker: "Friend B", text: "________________________ Be sure to call once you arrive." }
+                ],
+                options: [
+                    "See you in class tomorrow.",
+                    "Look after yourself.",
+                    "Enjoy your lunch break.",
+                    "Have a nice evening."
+                ],
+                correct: 1, // B
+                explanationEn: "The correct answer is B ('Look after yourself.'). When a close friend is moving away to another city for an extended internship, 'Look after yourself' (meaning 'Take good care of yourself') expresses warm personal care before parting.",
+                explanationAm: "ትክክለኛው መልስ B ('Look after yourself.') ነው። ጓደኛችን ለልምምድ ወደ ሌላ ከተማ (ባህር ዳር) ሲሄድ፣ 'ራስህን ጠብቅ' ('Look after yourself.') ብሎ መሰናበት ወዳጃዊ አሳቢነትን ያሳያል።"
+            },
+            {
+                id: 15,
+                unit: "UNIT TWO: SAYING BYE TO SOMEONE",
+                subtitle: "Formal & Informal Farewells and Responses",
+                dialogue: [
+                    { speaker: "Classmate A", text: "My bus is about to leave. Take care!" },
+                    { speaker: "Classmate B", text: "________________________ Text me when you get home." }
+                ],
+                options: [
+                    "See you in a minute.",
+                    "Good luck on the exam.",
+                    "You too.",
+                    "Have a great morning."
+                ],
+                correct: 2, // C
+                explanationEn: "The correct answer is C ('You too.'). In informal everyday conversation, when a friend says 'Take care!' while rushing to catch a bus, the natural, concise reciprocal response is 'You too.'",
+                explanationAm: "ትክክለኛው መልስ C ('You too.') ነው። በጓደኛሞች መካከል 'Take care!' (ደህና ሁን/ራስህን ጠብቅ) ተብሎ ሲሰናበት፣ አጭሩና ተፈጥሯዊው ኢ-መደበኛ ምላሽ 'አንተም/አንቺም እንዲሁ' ('You too.') ነው።"
+            },
+
+            // ================= UNIT THREE: INTRODUCING ONESELF AND OTHERS =================
+            {
+                id: 16,
+                unit: "UNIT THREE: INTRODUCING ONESELF AND OTHERS",
+                subtitle: "Self & Third-Person Introductions",
+                dialogue: [
+                    { speaker: "Candidate", text: "Good morning. ________________________ I am Bereket Tadesse, here for the front-desk interview." },
+                    { speaker: "Receptionist", text: "Good morning, Mr. Bereket. Please take a seat." }
+                ],
+                options: [
+                    "Could I leave a message?",
+                    "Do you have the schedule?",
+                    "Is the director available?",
+                    "May I introduce myself?"
+                ],
+                correct: 3, // D
+                explanationEn: "The correct answer is D ('May I introduce myself?'). In a formal job interview context, the candidate politely asks permission to self-introduce ('May I introduce myself?') before stating their full name and purpose of visit.",
+                explanationAm: "ትክክለኛው መልስ D ('May I introduce myself?') ነው። ለስራ ቃለ መጠይቅ የመጣ አመልካች ሙሉ ስሙን እና የመጣበትን ዓላማ ከመናገሩ በፊት 'ራሴን ላስተዋውቅ?' ('May I introduce myself?') ብሎ በትህትና መጠየቅ አለበት።"
+            },
+            {
+                id: 17,
+                unit: "UNIT THREE: INTRODUCING ONESELF AND OTHERS",
+                subtitle: "Self & Third-Person Introductions",
+                dialogue: [
+                    { speaker: "Visitor", text: "Excuse me. ________________________ I don't mean to interrupt, I am Samuel." },
+                    { speaker: "Host", text: "Oh, hello! Nice to meet you." }
+                ],
+                options: [
+                    "Sorry to bother you.",
+                    "Pardon my interruption.",
+                    "Excuse the disturbance.",
+                    "Sorry for stepping in."
+                ],
+                correct: 0, // A
+                explanationEn: "The correct answer is A ('Sorry to bother you.'). 'Excuse me. Sorry to bother you' is the standard polite opening formula used when approaching someone who may be occupied in order to introduce oneself.",
+                explanationAm: "ትክክለኛው መልስ A ('Sorry to bother you.') ነው። ስራ ላይ ያለን ሰው ቀርቦ ራስን ለማስተዋወቅ ሲፈለግ 'ይቅርታ ስላስቸገርኩዎት' ('Sorry to bother you.') የሚለው አገላለጽ ተገቢው የትህትና መግቢያ ነው።"
+            },
+            {
+                id: 18,
+                unit: "UNIT THREE: INTRODUCING ONESELF AND OTHERS",
+                subtitle: "Self & Third-Person Introductions",
+                dialogue: [
+                    { speaker: "Clerk", text: "________________________" },
+                    { speaker: "Guest", text: "It is spelled T-A-D-E-S-S-E." }
+                ],
+                options: [
+                    "What is your room number?",
+                    "Could you spell your name, please?",
+                    "When are you checking out?",
+                    "How may I assist you?"
+                ],
+                correct: 1, // B
+                explanationEn: "The correct answer is B ('Could you spell your name, please?'). The guest replies letter-by-letter ('It is spelled T-A-D-E-S-S-E'), which directly answers a polite front-desk request to spell their name.",
+                explanationAm: "ትክክለኛው መልስ B ('Could you spell your name, please?') ነው። እንግዳው ስሙን ፊደል በፊደል 'T-A-D-E-S-S-E' ብሎ ስለዘረዘረ፣ የእንግዳ ተቀባዩ ጥያቄ 'እባክዎ ስምዎን በፊደል ይንገሩኝ?' የሚል መሆን አለበት።"
+            },
+            {
+                id: 19,
+                unit: "UNIT THREE: INTRODUCING ONESELF AND OTHERS",
+                subtitle: "Self & Third-Person Introductions",
+                dialogue: [
+                    { speaker: "Interviewer", text: "You seem very familiar with the local hospitality sector." },
+                    { speaker: "Applicant", text: "Yes, ________________________ in Hawassa, so I know the area well." }
+                ],
+                options: [
+                    "I visited once last year",
+                    "I read a guide about it",
+                    "I was born and brought up",
+                    "I plan to move there soon"
+                ],
+                correct: 2, // C
+                explanationEn: "The correct answer is C ('I was born and brought up'). When introducing one's background, 'I was born and brought up in [place]' is the standard expression explaining deep lifelong familiarity with a city or region.",
+                explanationAm: "ትክክለኛው መልስ C ('I was born and brought up') ነው። አንድ ሰው ስለ ማንነቱና አስተዳደጉ ሲገልጽ 'የተወለድኩትና ያደግኩት ሀዋሳ ነው' ('I was born and brought up in Hawassa') የሚለውን መደበኛ አገላለጽ ይጠቀማል።"
+            },
+            {
+                id: 20,
+                unit: "UNIT THREE: INTRODUCING ONESELF AND OTHERS",
+                subtitle: "Self & Third-Person Introductions",
+                dialogue: [
+                    { speaker: "Supervisor", text: "Can anyone at reception help our German-speaking guests?" },
+                    { speaker: "Trainee", text: "________________________, so I can handle basic check-in requests." }
+                ],
+                options: [
+                    "I studied French in college",
+                    "I only speak English and Amharic",
+                    "I am still learning the alphabet",
+                    "I can speak German, but it is a bit rusty"
+                ],
+                correct: 3, // D
+                explanationEn: "The correct answer is D ('I can speak German, but it is a bit rusty'). Describing a language skill as 'a bit rusty' means you know the language enough to handle basic tasks (like check-in), even though you haven't practiced it recently.",
+                explanationAm: "ትክክለኛው መልስ D ('I can speak German, but it is a bit rusty') ነው። 'a bit rusty' ማለት ቋንቋውን በቅርቡ ስላልተለማመድኩት ትንሽ ቀዝቅዞብኛል እንጂ መሰረታዊ የእንግዳ መቀበል ስራዎችን መስራት እችላለሁ ማለት ነው።"
+            },
+            {
+                id: 21,
+                unit: "UNIT THREE: INTRODUCING ONESELF AND OTHERS",
+                subtitle: "Self & Third-Person Introductions",
+                dialogue: [
+                    { speaker: "Colleague A", text: "What do you enjoy doing on your days off?" },
+                    { speaker: "Colleague B", text: "________________________, especially historical novels." }
+                ],
+                options: [
+                    "I am fond of reading books",
+                    "I enjoy jogging in the morning",
+                    "I like cooking traditional dishes",
+                    "I prefer watching football matches"
+                ],
+                correct: 0, // A
+                explanationEn: "The correct answer is A ('I am fond of reading books'). The follow-up phrase 'especially historical novels' specifies a type of book, making 'I am fond of reading books' the only logically consistent hobby expression.",
+                explanationAm: "ትክክለኛው መልስ A ('I am fond of reading books') ነው። በዓረፍተ ነገሩ መጨረሻ ላይ 'በተለይ ታሪካዊ ልቦለዶችን' ('especially historical novels') ስለሚል፣ ትክክለኛው የትርፍ ጊዜ ማሳለፊያ መጽሐፍ ማንበብ ነው።"
+            },
+            {
+                id: 22,
+                unit: "UNIT THREE: INTRODUCING ONESELF AND OTHERS",
+                subtitle: "Self & Third-Person Introductions",
+                dialogue: [
+                    { speaker: "Director", text: "Dr. Hanna, ________________________ Mr. Daniel, our new operations manager." },
+                    { speaker: "Dr. Hanna", text: "It is a great pleasure to meet you, Mr. Daniel." }
+                ],
+                options: [
+                    "let me check with",
+                    "allow me to introduce you to",
+                    "please send a message to",
+                    "could you call"
+                ],
+                correct: 1, // B
+                explanationEn: "The correct answer is B ('allow me to introduce you to'). In formal third-person introductions, 'allow me to introduce you to [Name]' is the respectful standard phrase used when presenting a colleague to a senior guest or doctor.",
+                explanationAm: "ትክክለኛው መልስ B ('allow me to introduce you to') ነው። ሁለት ሰዎችን በመደበኛ ሁኔታ ለማስተዋወቅ 'ከአቶ ዳንኤል ጋር ላስተዋውቅዎ ይፍቀዱልኝ' ('allow me to introduce you to') የሚለው አክብሮታዊ አገላለጽ ይውላል።"
+            },
+            {
+                id: 23,
+                unit: "UNIT THREE: INTRODUCING ONESELF AND OTHERS",
+                subtitle: "Self & Third-Person Introductions",
+                dialogue: [
+                    { speaker: "Colleague A", text: "Professor Lemma, ________________________ my colleague, Ms. Sara?" },
+                    { speaker: "Professor Lemma", text: "No, I don't think we have. Hello, Ms. Sara." }
+                ],
+                options: [
+                    "did you speak with",
+                    "are you working with",
+                    "have you met",
+                    "may I introduce myself to"
+                ],
+                correct: 2, // C
+                explanationEn: "The correct answer is C ('have you met'). Professor Lemma answers 'No, I don't think we have,' which uses the present perfect auxiliary 'have'—directly confirming that the question asked was 'Have you met my colleague, Ms. Sara?'",
+                explanationAm: "ትክክለኛው መልስ C ('have you met') ነው። ፕሮፌሰር ለማ 'አይ፣ የተዋወቅን አይመስለኝም' ('No, I don't think we have.') ብለው ስለመለሱ፣ ጥያቄው 'ከስራ ባልደረባዬ ከወይዘሪት ሳራ ጋር ተዋውቀዋል?' ('have you met...') የሚል መሆን አለበት።"
+            },
+
+            // ================= UNIT FOUR: COMPLEMENTING SOMEONE =================
+            {
+                id: 24,
+                unit: "UNIT FOUR: COMPLEMENTING SOMEONE",
+                subtitle: "Formal & Informal Gratitude and Responses",
+                dialogue: [
+                    { speaker: "Guest", text: "You recovered my lost passport and arranged my transfer so quickly. ________________________" },
+                    { speaker: "Concierge", text: "It is my pleasure, madam." }
+                ],
+                options: [
+                    "Please send it to my room.",
+                    "Where was it found?",
+                    "I will check my bag now.",
+                    "I am much obliged."
+                ],
+                correct: 3, // D
+                explanationEn: "The correct answer is D ('I am much obliged.'). 'I am much obliged' is an elevated, formal expression of deep gratitude used when someone performs an extraordinary service, naturally prompting the concierge's reply 'It is my pleasure, madam.'",
+                explanationAm: "ትክክለኛው መልስ D ('I am much obliged.') ነው። የጠፋ ፓስፖርት በፍጥነት በማግኘቱ እና ትራንስፖርት በማመቻቸቱ ምክንያት እንግዳዋ 'እጅግ በጣም አመሰግናለሁ/ባለውለታዎ ነኝ' ('I am much obliged.') የሚል መደበኛ ምስጋና አቅርባለች።"
+            },
+            {
+                id: 25,
+                unit: "UNIT FOUR: COMPLEMENTING SOMEONE",
+                subtitle: "Formal & Informal Gratitude and Responses",
+                dialogue: [
+                    { speaker: "Patient's Sister", text: "Doctor, you stayed late to make sure my brother was stable. ________________________" },
+                    { speaker: "Doctor", text: "It is a pleasure. He is recovering well." }
+                ],
+                options: [
+                    "I can't thank you enough.",
+                    "When can we take him home?",
+                    "Please prescribe his medicine.",
+                    "We arrived early this morning."
+                ],
+                correct: 0, // A
+                explanationEn: "The correct answer is A ('I can't thank you enough.'). When expressing heartfelt, profound gratitude for exceptional dedication, 'I can't thank you enough' conveys that ordinary words of thanks are insufficient.",
+                explanationAm: "ትክክለኛው መልስ A ('I can't thank you enough.') ነው። ዶክተሩ ከስራ ሰዓት ውጪ ቆይቶ ታማሚውን ስለረዳ፣ የታማሚው እህት 'ምን ያህል ላመሰግንዎት እንደምችል አላውቅም' ('I can't thank you enough.') በማለት ጥልቅ ምስጋናዋን ትገልጻለች።"
+            },
+            {
+                id: 26,
+                unit: "UNIT FOUR: COMPLEMENTING SOMEONE",
+                subtitle: "Formal & Informal Gratitude and Responses",
+                dialogue: [
+                    { speaker: "Client", text: "Thank you very much indeed for preparing the contract on short notice." },
+                    { speaker: "Officer", text: "________________________ Let me know if you need any changes." }
+                ],
+                options: [
+                    "I will send it tomorrow.",
+                    "The pleasure is all mine.",
+                    "It took several hours.",
+                    "Please review the clauses."
+                ],
+                correct: 1, // B
+                explanationEn: "The correct answer is B ('The pleasure is all mine.'). When a client offers strong formal thanks ('Thank you very much indeed'), the professional officer responds graciously with 'The pleasure is all mine.'",
+                explanationAm: "ትክክለኛው መልስ B ('The pleasure is all mine.') ነው። ደንበኛው 'በአጭር ጊዜ ውስጥ ውሉን ስላዘጋጁልኝ እጅግ በጣም አመሰግናለሁ' ሲል፣ ባለሙያው በትህትና 'ደስታው የእኔ ነው' ('The pleasure is all mine.') ብሎ ይመልሳል።"
+            },
+            {
+                id: 27,
+                unit: "UNIT FOUR: COMPLEMENTING SOMEONE",
+                subtitle: "Formal & Informal Gratitude and Responses",
+                dialogue: [
+                    { speaker: "Student A", text: "My phone died and I need to email my assignment right now!" },
+                    { speaker: "Student B", text: "Don't worry, use my laptop." },
+                    { speaker: "Student A", text: "________________________" }
+                ],
+                options: [
+                    "Maybe I will send it tomorrow.",
+                    "The internet is very slow.",
+                    "You are a lifesaver, thanks!",
+                    "My charger is at home."
+                ],
+                correct: 2, // C
+                explanationEn: "The correct answer is C ('You are a lifesaver, thanks!'). In an informal student crisis, 'You are a lifesaver, thanks!' is the natural idiomatic expression of relief and gratitude when someone rescues you from an urgent problem.",
+                explanationAm: "ትክክለኛው መልስ C ('You are a lifesaver, thanks!') ነው። በተማሪዎች መካከል በሚደረግ ኢ-መደበኛ ንግግር፣ ከአጣዳፊ ችግር ለታደገን ሰው 'ህይወቴን ነው ያዳንከው፣ አመሰግናለሁ!' ('You are a lifesaver, thanks!') የሚል የምስጋና አገላለጽ እንጠቀማለን።"
+            },
+            {
+                id: 28,
+                unit: "UNIT FOUR: COMPLEMENTING SOMEONE",
+                subtitle: "Formal & Informal Gratitude and Responses",
+                dialogue: [
+                    { speaker: "Friend A", text: "Happy birthday! I got you that novel you have been looking for." },
+                    { speaker: "Friend B", text: "________________________ That is so thoughtful of you!" }
+                ],
+                options: [
+                    "I already bought a copy.",
+                    "Let me read it next week.",
+                    "Where did you find the shop?",
+                    "You shouldn't have, thanks!"
+                ],
+                correct: 3, // D
+                explanationEn: "The correct answer is D ('You shouldn't have, thanks!'). When receiving a thoughtful gift from a friend, 'You shouldn't have, thanks!' is the classic polite expression showing warm appreciation without sounding ungrateful.",
+                explanationAm: "ትክክለኛው መልስ D ('You shouldn't have, thanks!') ነው። ጓደኛችን የልደት ስጦታ ሲሰጠን 'ይህን ያህል መድከም አልነበረብህም፣ አመሰግናለሁ!' ('You shouldn't have, thanks!') ማለት የተለመደ የትህትና ምስጋና ነው።"
+            },
+            {
+                id: 29,
+                unit: "UNIT FOUR: COMPLEMENTING SOMEONE",
+                subtitle: "Formal & Informal Gratitude and Responses",
+                dialogue: [
+                    { speaker: "Coworker A", text: "Could you cover the reception desk for thirty minutes while I run an errand?" },
+                    { speaker: "Coworker B", text: "Sure, no problem at all." },
+                    { speaker: "Coworker A", text: "________________________" }
+                ],
+                options: [
+                    "I owe you one, thanks.",
+                    "I will be back in an hour.",
+                    "The manager approved my break.",
+                    "Today has been very quiet."
+                ],
+                correct: 0, // A
+                explanationEn: "The correct answer is A ('I owe you one, thanks.'). Among coworkers, when a colleague agrees to cover your shift or do a personal favor, 'I owe you one, thanks' informally expresses gratitude and willingness to return the favor later.",
+                explanationAm: "ትክክለኛው መልስ A ('I owe you one, thanks.') ነው። በስራ ባልደረቦች መካከል አንዱ የሌላውን ቦታ ሸፍኖ እንዲሰራ ሲስማማ፣ 'ውለታህን እመልሳለሁ፣ አመሰግናለሁ' ('I owe you one, thanks.') በማለት ምስጋና ይገለጻል።"
+            },
+            {
+                id: 30,
+                unit: "UNIT FOUR: COMPLEMENTING SOMEONE",
+                subtitle: "Formal & Informal Gratitude and Responses",
+                dialogue: [
+                    { speaker: "Visitor", text: "Thanks a bunch for walking me all the way to the taxi stand!" },
+                    { speaker: "Student", text: "________________________ Have a safe trip back." }
+                ],
+                options: [
+                    "The taxi stand is nearby.",
+                    "Glad that I could help.",
+                    "Take the blue minibus.",
+                    "It is a long walk back."
+                ],
+                correct: 1, // B
+                explanationEn: "The correct answer is B ('Glad that I could help.'). In response to an informal thank-you ('Thanks a bunch'), 'Glad that I could help' is a warm, friendly, and polite closing acknowledgement.",
+                explanationAm: "ትክክለኛው መልስ B ('Glad that I could help.') ነው። እንግዳው 'እስከ ታክሲ መያዣው ድረስ ስለሸኘኸኝ በጣም አመሰግናለሁ!' ሲል፣ ተማሪው 'መርዳት በመቻሌ ደስ ብሎኛል' ('Glad that I could help.') በማለት መልካም ጉዞ ይመኝለታል።"
+            }
+        ];
+
+        // ==================== STATE MANAGEMENT ====================
+        let currentIdx = 0;
+        let userAnswers = new Array(quizData.length).fill(null); // Stores selected option index (0-3) or null
+        let studentProfile = { name: "", id: "" };
+        let autoNarrate = true;
+        let britishFemaleVoice = null;
+        let isSubmitted = false;
+        let lastActiveScreen = "startScreen";
+
+        // Load saved records from localStorage for Teacher Dashboard
+        let teacherRecords = JSON.parse(localStorage.getItem("fos_basic_english_records") || "[]");
+
+        // ==================== BRITISH FEMALE VOICE NARRATOR SETUP ====================
+        function loadBritishFemaleVoice() {
+            if (!('speechSynthesis' in window)) return;
+            const voices = window.speechSynthesis.getVoices();
+            if (!voices.length) return;
+
+            // Priority list for authentic British female voice
+            const preferredNames = [
+                "Google UK English Female",
+                "Microsoft Hazel",
+                "Microsoft Libby",
+                "Microsoft Sonia",
+                "Serena",
+                "Kate",
+                "Daniel" // fallback en-GB if female not labeled
+            ];
+
+            for (const name of preferredNames) {
+                const found = voices.find(v => v.name.includes(name));
+                if (found) {
+                    britishFemaleVoice = found;
+                    break;
+                }
+            }
+
+            // Fallback to any en-GB female or general en-GB voice
+            if (!britishFemaleVoice) {
+                britishFemaleVoice = voices.find(v => v.lang === "en-GB" && v.name.toLowerCase().includes("female"))
+                    || voices.find(v => v.lang.includes("en-GB"))
+                    || voices.find(v => v.lang.startsWith("en"));
+            }
+        }
+
+        if ('speechSynthesis' in window) {
+            loadBritishFemaleVoice();
+            window.speechSynthesis.onvoiceschanged = loadBritishFemaleVoice;
+        }
+
+        function speakText(text, onEndCallback = null) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+
+            // Replace blank underscores with natural pause word for speech clarity
+            const cleanText = text.replace(/_{3,}/g, " ... blank ... ");
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+
+            if (!britishFemaleVoice) loadBritishFemaleVoice();
+            if (britishFemaleVoice) {
+                utterance.voice = britishFemaleVoice;
+            }
+            utterance.lang = "en-GB";
+            utterance.rate = 0.96; // Clear, articulate instructional pace
+            utterance.pitch = 1.06; // Warm female vocal timbre
+
+            const icon = document.getElementById("speakQIcon");
+            if (icon) icon.classList.add("speaking-active");
+
+            utterance.onend = () => {
+                if (icon) icon.classList.remove("speaking-active");
+                if (onEndCallback) onEndCallback();
+            };
+            utterance.onerror = () => {
+                if (icon) icon.classList.remove("speaking-active");
+            };
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function toggleAutoNarrate() {
+            autoNarrate = !autoNarrate;
+            const btnText = document.getElementById("narratorStateText");
+            const icon = document.getElementById("narratorIcon");
+            if (autoNarrate) {
+                btnText.textContent = "ON";
+                btnText.className = "font-bold text-emerald-400";
+                icon.className = "fa-solid fa-volume-high text-emerald-400";
+                showToast("British Female Narrator enabled.", "info");
+            } else {
+                window.speechSynthesis.cancel();
+                btnText.textContent = "OFF";
+                btnText.className = "font-bold text-slate-400";
+                icon.className = "fa-solid fa-volume-xmark text-slate-400";
+                showToast("Auto-narration muted.", "info");
+            }
+        }
+
+        function narrateCurrentQuestion() {
+            const q = quizData[currentIdx];
+            const lines = q.dialogue.map(d => `${d.speaker} says: ${d.text}`).join(". ");
+            speakText(`Question ${q.id}. ${lines}`);
+        }
+
+        function narrateExplanation() {
+            const q = quizData[currentIdx];
+            const correctLetter = ["A", "B", "C", "D"][q.correct];
+            const correctOptionText = q.options[q.correct];
+            speakText(`Option ${correctLetter}: ${correctOptionText}. ${q.explanationEn}`);
+        }
+
+        // ==================== CUSTOM TOAST NOTIFICATION ====================
+        let toastTimeout = null;
+        function showToast(message, type = "error") {
+            const banner = document.getElementById("toastBanner");
+            const content = document.getElementById("toastContent");
+            const icon = document.getElementById("toastIcon");
+            const msgEl = document.getElementById("toastMessage");
+
+            msgEl.textContent = message;
+
+            if (type === "error") {
+                content.className = "flex items-center justify-between p-4 rounded-2xl shadow-2xl border bg-rose-600 text-white border-rose-500 text-sm font-semibold";
+                icon.className = "fa-solid fa-circle-exclamation text-lg";
+            } else if (type === "success") {
+                content.className = "flex items-center justify-between p-4 rounded-2xl shadow-2xl border bg-emerald-600 text-white border-emerald-500 text-sm font-semibold";
+                icon.className = "fa-solid fa-circle-check text-lg";
+            } else {
+                content.className = "flex items-center justify-between p-4 rounded-2xl shadow-2xl border bg-slate-800 text-white border-slate-700 text-sm font-semibold";
+                icon.className = "fa-solid fa-circle-info text-lg text-blue-400";
+            }
+
+            banner.classList.remove("hidden");
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(hideToast, 4000);
+        }
+
+        function hideToast() {
+            document.getElementById("toastBanner").classList.add("hidden");
+        }
+
+        // ==================== SCREEN SWITCHING ====================
+        function switchScreen(screenId) {
+            ["startScreen", "quizScreen", "resultScreen", "teacherDashboardScreen"].forEach(id => {
+                document.getElementById(id).classList.add("hidden");
+            });
+            document.getElementById(screenId).classList.remove("hidden");
+            if (screenId !== "teacherDashboardScreen") {
+                lastActiveScreen = screenId;
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // ==================== QUIZ START & RENDERING ====================
+        function startQuiz() {
+            const nameInput = document.getElementById("studentName").value.trim();
+            const idInput = document.getElementById("studentId").value.trim();
+
+            if (!nameInput || !idInput) {
+                showToast("Please enter both your Full Name and Student ID Number to begin.", "error");
+                return;
+            }
+
+            studentProfile = { name: nameInput, id: idInput };
+            document.getElementById("badgeStudentInfo").textContent = `${studentProfile.name} (${studentProfile.id})`;
+
+            currentIdx = 0;
+            userAnswers = new Array(quizData.length).fill(null);
+            isSubmitted = false;
+
+            buildQuestionPills();
+            switchScreen("quizScreen");
+            renderQuestion(0, true);
+        }
+
+        function buildQuestionPills() {
+            const container = document.getElementById("questionPills");
+            container.innerHTML = "";
+            quizData.forEach((q, idx) => {
+                const btn = document.createElement("button");
+                btn.id = `pill-${idx}`;
+                btn.textContent = q.id;
+                btn.onclick = () => jumpToQuestion(idx);
+                btn.className = "w-7 h-7 rounded-lg text-xs font-bold border transition flex items-center justify-center bg-white text-slate-600 border-slate-300 hover:border-blue-500";
+                container.appendChild(btn);
+            });
+        }
+
+        function updatePillsAndScore() {
+            let correctCount = 0;
+            let answeredCount = 0;
+
+            quizData.forEach((q, idx) => {
+                const ans = userAnswers[idx];
+                const pill = document.getElementById(`pill-${idx}`);
+                if (!pill) return;
+
+                let baseClass = "w-7 h-7 rounded-lg text-xs font-bold border transition flex items-center justify-center ";
+                if (idx === currentIdx) {
+                    baseClass += "ring-2 ring-blue-500 ring-offset-1 ";
+                }
+
+                if (ans === null) {
+                    baseClass += "bg-white text-slate-600 border-slate-300 hover:border-blue-500";
+                } else {
+                    answeredCount++;
+                    if (ans === q.correct) {
+                        correctCount++;
+                        baseClass += "bg-emerald-600 text-white border-emerald-600";
+                    } else {
+                        baseClass += "bg-rose-600 text-white border-rose-600";
+                    }
+                }
+                pill.className = baseClass;
+            });
+
+            document.getElementById("liveScore").textContent = correctCount;
+            document.getElementById("answeredCountLabel").textContent = `${answeredCount} of ${quizData.length} Answered`;
+        }
+
+        function jumpToQuestion(idx) {
+            if (idx >= 0 && idx < quizData.length) {
+                currentIdx = idx;
+                renderQuestion(currentIdx, true);
+            }
+        }
+
+        function renderQuestion(idx, shouldNarrate = false) {
+            const q = quizData[idx];
+            const selectedOption = userAnswers[idx];
+            const isAnswered = selectedOption !== null;
+
+            // Update Headers & Progress
+            document.getElementById("unitBadge").textContent = q.unit;
+            document.getElementById("unitSubtitle").textContent = q.subtitle;
+            document.getElementById("currentQNum").textContent = q.id;
+            document.getElementById("qNumberHeading").textContent = q.id;
+            document.getElementById("progressBar").style.width = `${((idx + 1) / quizData.length) * 100}%`;
+
+            // Render Dialogue Lines
+            const dialogueContainer = document.getElementById("dialogueContainer");
+            dialogueContainer.innerHTML = q.dialogue.map(line => {
+                const formattedText = line.text.replace(
+                    /_{3,}/g,
+                    `<span class="inline-block bg-blue-500/20 border-b-2 border-amber-400 text-amber-300 font-mono px-3 py-0.5 rounded mx-1">________________</span>`
+                );
+                return `
+                    <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-blue-400 min-w-[140px]">${line.speaker}:</span>
+                        <p class="text-sm sm:text-base text-slate-100 leading-relaxed">${formattedText}</p>
+                    </div>
+                `;
+            }).join("");
+
+            // Update Irreversible Lock Status Badge
+            const lockBadge = document.getElementById("lockStatusBadge");
+            if (isAnswered) {
+                lockBadge.className = "text-xs font-bold text-slate-600 bg-slate-200 border border-slate-300 px-2.5 py-0.5 rounded-full";
+                lockBadge.innerHTML = `<i class="fa-solid fa-lock mr-1"></i>Answer Locked (Irreversible)`;
+            } else {
+                lockBadge.className = "text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full";
+                lockBadge.innerHTML = `<i class="fa-solid fa-lock-open mr-1"></i>Choice is final once clicked`;
+            }
+
+            // Render Clickable Option Buttons
+            const optionsContainer = document.getElementById("optionsContainer");
+            const letters = ["A", "B", "C", "D"];
+            optionsContainer.innerHTML = "";
+
+            q.options.forEach((optText, optIdx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.disabled = isAnswered; // Irreversible once selected!
+
+                let btnStyle = "option-btn w-full text-left p-4 rounded-2xl border-2 flex items-center justify-between gap-3 ";
+                let letterBadgeStyle = "w-9 h-9 rounded-xl font-extrabold text-sm flex items-center justify-center flex-shrink-0 ";
+                let statusIcon = "";
+
+                if (!isAnswered) {
+                    btnStyle += "bg-white hover:bg-blue-50/70 border-slate-200 hover:border-blue-400 text-slate-800 cursor-pointer shadow-sm";
+                    letterBadgeStyle += "bg-slate-100 text-slate-700";
+                } else {
+                    // Instant Feedback Highlighting
+                    if (optIdx === q.correct) {
+                        btnStyle += "bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold shadow-sm";
+                        letterBadgeStyle += "bg-emerald-600 text-white";
+                        statusIcon = `<span class="flex items-center space-x-1 text-emerald-700 font-bold text-xs bg-emerald-100 px-2.5 py-1 rounded-lg"><i class="fa-solid fa-circle-check"></i><span>Correct</span></span>`;
+                    } else if (optIdx === selectedOption) {
+                        btnStyle += "bg-rose-50 border-rose-500 text-rose-950 font-semibold shadow-sm";
+                        letterBadgeStyle += "bg-rose-600 text-white";
+                        statusIcon = `<span class="flex items-center space-x-1 text-rose-700 font-bold text-xs bg-rose-100 px-2.5 py-1 rounded-lg"><i class="fa-solid fa-circle-xmark"></i><span>Your Choice</span></span>`;
+                    } else {
+                        btnStyle += "bg-slate-50 border-slate-200 text-slate-400 opacity-65";
+                        letterBadgeStyle += "bg-slate-200 text-slate-500";
+                    }
+                }
+
+                btn.className = btnStyle;
+                btn.innerHTML = `
+                    <div class="flex items-center space-x-3.5">
+                        <span class="${letterBadgeStyle}">${letters[optIdx]}</span>
+                        <span class="text-sm sm:text-base">${optText}</span>
+                    </div>
+                    <div>${statusIcon}</div>
+                `;
+
+                if (!isAnswered) {
+                    btn.onclick = () => handleOptionSelect(optIdx);
+                }
+
+                optionsContainer.appendChild(btn);
+            });
+
+            // Show/Hide Elaborated Bilingual Explanation Drawer
+            const feedbackBox = document.getElementById("feedbackBox");
+            if (isAnswered) {
+                const isCorrect = selectedOption === q.correct;
+                feedbackBox.classList.remove("hidden");
+                feedbackBox.className = isCorrect
+                    ? "mt-6 rounded-2xl border-2 border-emerald-300 bg-emerald-50/70 p-5 sm:p-6 transition-all"
+                    : "mt-6 rounded-2xl border-2 border-rose-300 bg-rose-50/70 p-5 sm:p-6 transition-all";
+
+                const feedbackHeader = document.getElementById("feedbackHeader");
+                if (isCorrect) {
+                    feedbackHeader.innerHTML = `
+                        <div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-base font-extrabold text-emerald-900">Excellent! Correct Answer (${letters[q.correct]})</h4>
+                            <p class="text-xs text-emerald-700">Your answer is locked and recorded.</p>
+                        </div>
+                    `;
+                } else {
+                    feedbackHeader.innerHTML = `
+                        <div class="w-8 h-8 rounded-full bg-rose-600 text-white flex items-center justify-center">
+                            <i class="fa-solid fa-xmark"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-base font-extrabold text-rose-900">Incorrect — Correct Answer is ${letters[q.correct]}</h4>
+                            <p class="text-xs text-rose-700">You selected ${letters[selectedOption]}. Review the bilingual explanation below.</p>
+                        </div>
+                    `;
+                }
+
+                document.getElementById("explanationEn").textContent = q.explanationEn;
+                document.getElementById("explanationAm").textContent = q.explanationAm;
+            } else {
+                feedbackBox.classList.add("hidden");
+            }
+
+            // Update Back & Next/Skip Button States
+            document.getElementById("prevBtn").disabled = idx === 0;
+            const nextBtn = document.getElementById("nextBtn");
+            const nextBtnLabel = document.getElementById("nextBtnLabel");
+            if (idx === quizData.length - 1) {
+                nextBtn.disabled = true;
+                nextBtn.classList.add("opacity-40", "cursor-not-allowed");
+                nextBtnLabel.textContent = "Last Question";
+            } else {
+                nextBtn.disabled = false;
+                nextBtn.classList.remove("opacity-40", "cursor-not-allowed");
+                nextBtnLabel.textContent = isAnswered ? "Next Question" : "Jump Next / Skip";
+            }
+
+            updatePillsAndScore();
+
+            if (shouldNarrate && autoNarrate && !isAnswered) {
+                narrateCurrentQuestion();
+            }
+        }
+
+        function handleOptionSelect(optIdx) {
+            // Prevent any change if already answered (irreversible enforcement)
+            if (userAnswers[currentIdx] !== null) return;
+
+            userAnswers[currentIdx] = optIdx;
+            renderQuestion(currentIdx, false);
+
+            const q = quizData[currentIdx];
+            const isCorrect = optIdx === q.correct;
+
+            if (autoNarrate) {
+                const correctLetter = ["A", "B", "C", "D"][q.correct];
+                const prefix = isCorrect
+                    ? "Correct!"
+                    : `Incorrect. The right answer is ${correctLetter}: ${q.options[q.correct]}.`;
+                speakText(`${prefix} ${q.explanationEn}`);
+            }
+        }
+
+        function prevQuestion() {
+            if (currentIdx > 0) {
+                window.speechSynthesis.cancel();
+                currentIdx--;
+                renderQuestion(currentIdx, true);
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIdx < quizData.length - 1) {
+                window.speechSynthesis.cancel();
+                currentIdx++;
+                renderQuestion(currentIdx, true);
+            }
+        }
+
+        // ==================== SUBMISSION & AUTO-GRADING ====================
+        function confirmAndSubmitQuiz() {
+            window.speechSynthesis.cancel();
+            const unansweredCount = userAnswers.filter(a => a === null).length;
+
+            if (unansweredCount > 0 && !isSubmitted) {
+                document.getElementById("submitModalText").textContent =
+                    `You have ${unansweredCount} unanswered question(s) out of 30. Unanswered items will be graded as 0. Do you want to submit now?`;
+                document.getElementById("submitModal").classList.remove("hidden");
+            } else {
+                finalizeSubmission();
+            }
+        }
+
+        function closeSubmitModal() {
+            document.getElementById("submitModal").classList.add("hidden");
+        }
+
+        function finalizeSubmission() {
+            closeSubmitModal();
+            isSubmitted = true;
+
+            // Calculate overall and unit-by-unit scores
+            let correctCount = 0;
+            const unitStats = {};
+
+            quizData.forEach((q, idx) => {
+                if (!unitStats[q.unit]) {
+                    unitStats[q.unit] = { total: 0, correct: 0 };
+                }
+                unitStats[q.unit].total++;
+
+                if (userAnswers[idx] === q.correct) {
+                    correctCount++;
+                    unitStats[q.unit].correct++;
+                }
+            });
+
+            const total = quizData.length;
+            const wrongCount = total - correctCount;
+            const percentage = Math.round((correctCount / total) * 100);
+            const timestamp = new Date().toLocaleString();
+
+            // Populate Result View
+            document.getElementById("resName").textContent = studentProfile.name;
+            document.getElementById("resId").textContent = studentProfile.id;
+            document.getElementById("resDate").textContent = timestamp;
+            document.getElementById("resRawScore").textContent = `${correctCount} / ${total}`;
+            document.getElementById("resPercent").textContent = `${percentage}%`;
+            document.getElementById("resCorrect").textContent = correctCount;
+            document.getElementById("resWrong").textContent = wrongCount;
+
+            // Populate Unit Breakdown
+            const unitContainer = document.getElementById("unitBreakdownContainer");
+            unitContainer.innerHTML = Object.entries(unitStats).map(([unitName, stat]) => {
+                const uPct = Math.round((stat.correct / stat.total) * 100);
+                return `
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-extrabold text-slate-800">${unitName}</p>
+                            <p class="text-xs text-slate-500 mt-0.5">${stat.correct} of ${stat.total} correct</p>
+                        </div>
+                        <span class="text-sm font-extrabold px-3 py-1 rounded-lg ${uPct >= 70 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                            ${uPct}%
+                        </span>
+                    </div>
+                `;
+            }).join("");
+
+            // Save to Teacher Dashboard Records (avoid duplicate push if re-viewing)
+            const recordObj = {
+                name: studentProfile.name,
+                id: studentProfile.id,
+                score: correctCount,
+                total: total,
+                percentage: percentage,
+                timestamp: timestamp,
+                unitStats: unitStats
+            };
+
+            const existingIdx = teacherRecords.findIndex(r => r.id === studentProfile.id && r.name === studentProfile.name);
+            if (existingIdx >= 0) {
+                teacherRecords[existingIdx] = recordObj;
+            } else {
+                teacherRecords.unshift(recordObj);
+            }
+            localStorage.setItem("fos_basic_english_records", JSON.stringify(teacherRecords));
+
+            switchScreen("resultScreen");
+            showToast("Assessment auto-graded and recorded!", "success");
+
+            if (autoNarrate) {
+                speakText(`Assessment submitted. Well done, ${studentProfile.name}. You scored ${correctCount} out of ${total}, which is ${percentage} percent.`);
+            }
+        }
+
+        function reviewAnswers() {
+            currentIdx = 0;
+            switchScreen("quizScreen");
+            renderQuestion(0, false);
+        }
+
+        function resetForNewStudent() {
+            window.speechSynthesis.cancel();
+            document.getElementById("studentName").value = "";
+            document.getElementById("studentId").value = "";
+            userAnswers = new Array(quizData.length).fill(null);
+            currentIdx = 0;
+            isSubmitted = false;
+            switchScreen("startScreen");
+        }
+
+        // ==================== EMAIL DISPATCH TO mesayferedegn2@gmail.com ====================
+        function buildEmailReportBody(record) {
+            let unitLines = "";
+            if (record.unitStats) {
+                unitLines = Object.entries(record.unitStats)
+                    .map(([u, s]) => `- ${u}: ${s.correct}/${s.total} (${Math.round((s.correct / s.total) * 100)}%)`)
+                    .join("\n");
+            }
+
+            return [
+                "FRONT AND OFFICE SERVICE — LEVEL I",
+                "Module: Basic English I (CST FOS1 08 0923)",
+                "Official Auto-Graded Assessment Score Report",
+                "--------------------------------------------------",
+                `Student Full Name : ${record.name}`,
+                `Student ID Number : ${record.id}`,
+                `Final Score       : ${record.score} / ${record.total} (${record.percentage}%)`,
+                `Status            : ${record.percentage >= 50 ? "PASS" : "NEEDS REVIEW"}`,
+                `Submission Time   : ${record.timestamp}`,
+                "--------------------------------------------------",
+                "Unit Breakdown:",
+                unitLines,
+                "--------------------------------------------------",
+                "Generated via Basic English I Interactive Assessment System."
+            ].join("\n");
+        }
+
+        function sendScoreViaEmail(customRecord = null) {
+            const record = customRecord || teacherRecords.find(r => r.id === studentProfile.id && r.name === studentProfile.name);
+            if (!record) {
+                showToast("No score record found to send.", "error");
+                return;
+            }
+
+            const teacherEmail = "mesayferedegn2@gmail.com";
+            const subject = encodeURIComponent(`Basic English I Quiz Score: ${record.name} (${record.id}) — ${record.score}/${record.total} (${record.percentage}%)`);
+            const body = encodeURIComponent(buildEmailReportBody(record));
+
+            window.location.href = `mailto:${teacherEmail}?subject=${subject}&body=${body}`;
+            showToast(`Opening email client addressed to ${teacherEmail}...`, "success");
+        }
+
+        function copyReportToClipboard() {
+            const record = teacherRecords.find(r => r.id === studentProfile.id && r.name === studentProfile.name);
+            if (!record) return;
+
+            const text = `To: mesayferedegn2@gmail.com\n\n` + buildEmailReportBody(record);
+            const textarea = document.createElement("textarea");
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand("copy");
+                showToast("Full score report copied to clipboard!", "success");
+            } catch (err) {
+                showToast("Unable to copy automatically.", "error");
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // ==================== TEACHER DASHBOARD ====================
+        function openTeacherDashboard() {
+            window.speechSynthesis.cancel();
+            renderTeacherDashboard();
+            switchScreen("teacherDashboardScreen");
+        }
+
+        function closeTeacherDashboard() {
+            switchScreen(lastActiveScreen || "startScreen");
+        }
+
+        function renderTeacherDashboard() {
+            const tbody = document.getElementById("teacherTableBody");
+            const totalStudents = teacherRecords.length;
+
+            document.getElementById("dashTotalStudents").textContent = totalStudents;
+
+            if (totalStudents === 0) {
+                document.getElementById("dashAvgScore").textContent = "0%";
+                document.getElementById("dashTopScore").textContent = "0 / 30";
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" class="py-10 px-4 text-center text-slate-400">
+                            <i class="fa-solid fa-folder-open text-2xl mb-2 block"></i>
+                            No student assessments submitted yet. Complete an assessment to populate results here.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            const avgPct = Math.round(teacherRecords.reduce((acc, r) => acc + r.percentage, 0) / totalStudents);
+            const topRec = teacherRecords.reduce((max, r) => r.score > max.score ? r : max, teacherRecords[0]);
+
+            document.getElementById("dashAvgScore").textContent = `${avgPct}%`;
+            document.getElementById("dashTopScore").textContent = `${topRec.score} / ${topRec.total}`;
+
+            tbody.innerHTML = teacherRecords.map((rec, index) => {
+                const passed = rec.percentage >= 50;
+                return `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3.5 px-4 font-bold text-slate-500">${index + 1}</td>
+                        <td class="py-3.5 px-4 font-bold text-slate-900">${rec.name}</td>
+                        <td class="py-3.5 px-4 font-mono text-xs text-slate-600">${rec.id}</td>
+                        <td class="py-3.5 px-4 font-extrabold text-blue-700">${rec.score} / ${rec.total}</td>
+                        <td class="py-3.5 px-4 font-bold">${rec.percentage}%</td>
+                        <td class="py-3.5 px-4">
+                            <span class="px-2.5 py-1 rounded-full text-xs font-bold ${passed ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                                ${passed ? 'PASS' : 'FAIL'}
+                            </span>
+                        </td>
+                        <td class="py-3.5 px-4 text-xs text-slate-500">${rec.timestamp}</td>
+                        <td class="py-3.5 px-4 text-right">
+                            <button onclick='sendScoreViaEmail(${JSON.stringify(rec).replace(/'/g, "&#39;")})'
+                                class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm transition inline-flex items-center space-x-1">
+                                <i class="fa-solid fa-envelope"></i>
+                                <span>Email</span>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        function exportTeacherCSV() {
+            if (!teacherRecords.length) {
+                showToast("No records available to export.", "error");
+                return;
+            }
+            const headers = ["Full Name", "ID Number", "Score", "Total", "Percentage", "Timestamp"];
+            const rows = teacherRecords.map(r => [
+                `"${r.name.replace(/"/g, '""')}"`,
+                `"${r.id.replace(/"/g, '""')}"`,
+                r.score,
+                r.total,
+                `${r.percentage}%`,
+                `"${r.timestamp}"`
+            ]);
+            const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map(e => e.join(","))].join("\n");
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "Basic_English_I_Assessment_Results.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast("CSV gradebook downloaded!", "success");
+        }
+
+        function clearTeacherRecords() {
+            teacherRecords = [];
+            localStorage.removeItem("fos_basic_english_records");
+            renderTeacherDashboard();
+            showToast("Teacher dashboard records cleared.", "info");
+        }
+    </script>
+</body>
+</html>
